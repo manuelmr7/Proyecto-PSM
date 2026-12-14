@@ -55,5 +55,15 @@ public class Juego {
     {
         return fallos;
     }
+    //Indica si se han agotado los intentos
+    public boolean haPerdido()
+    {
+        return fallos>=MAX_FALLOS;
+    }
+    //Indica si la partida ha terminado, por victoria o por derrota
+    public boolean terminado()
+    {
+        return haGanado() || haPerdido();
+    }
 
 }

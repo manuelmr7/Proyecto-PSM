@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
- */
 package ahorcado;
 
 import java.util.Scanner;
@@ -20,7 +16,7 @@ public class Main {
         Juego juego = new Juego();
         System.out.println("==== AHORCADO ====");
 
-        while (!juego.haGanado() && juego.getFallos() < Juego.MAX_FALLOS) {
+        while (!juego.terminado()) {
             System.out.println();
             System.out.println(Dibujo.dibujar(juego.getFallos()));
             System.out.println("Fallos: " + juego.getFallos() + "/" + Juego.MAX_FALLOS);
@@ -36,7 +32,13 @@ public class Main {
                 System.out.println("La letra no esta en la palabra.");
             }
         }
+        System.out.println();
         System.out.println(Dibujo.dibujar(juego.getFallos()));
         System.out.println("Palabra: " + juego.getMascara());
+        if (juego.haGanado()) {
+            System.out.println("Has ganado! Has adivinado la palabra.");
+        } else {
+            System.out.println("Has perdido. La palabra era: " + juego.getSecreta());
+        }
     }
 }
