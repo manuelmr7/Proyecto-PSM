@@ -14,7 +14,9 @@ public class Main {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        // TODO code application logic here
+        Juego juego = new Juego();
+        System.out.println("==== AHORCADO ====");
+        System.out.println("Palabra: " + juego.getMascara());
     }
-    
+
 }
