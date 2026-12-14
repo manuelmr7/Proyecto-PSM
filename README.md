@@ -30,3 +30,15 @@ src/             Código fuente Java (a partir del incremento 1)
 | E2 | 15 dic. 2026 | Release v1.0, registros PSP e informe intermedio |
 | E3 | 20 dic. 2026 | Release v1.1, registros y archivo estructurado de medidas |
 | E4 | 22 dic. 2026 | Informe individual final |
+
+## Compilar y ejecutar
+
+Requisitos: JDK 21 o superior.
+
+**NetBeans:** File → Open Project → carpeta `Ahorcado` → Run (F6).
+
+**Consola:**
+
+    cd Ahorcado/src
+    javac -d ../out ahorcado/*.java
+    java -cp ../out ahorcado.Main
