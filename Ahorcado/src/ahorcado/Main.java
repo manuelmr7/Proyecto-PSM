@@ -20,8 +20,10 @@ public class Main {
         Juego juego = new Juego();
         System.out.println("==== AHORCADO ====");
 
-        while (!juego.haGanado()) {
+        while (!juego.haGanado() && juego.getFallos() < Juego.MAX_FALLOS) {
             System.out.println();
+            System.out.println(Dibujo.dibujar(juego.getFallos()));
+            System.out.println("Fallos: " + juego.getFallos() + "/" + Juego.MAX_FALLOS);
             System.out.println("Palabra: " + juego.getMascara());
             System.out.print("Introduce una letra: ");
             String entrada = teclado.nextLine().trim();
@@ -34,7 +36,7 @@ public class Main {
                 System.out.println("La letra no esta en la palabra.");
             }
         }
+        System.out.println(Dibujo.dibujar(juego.getFallos()));
         System.out.println("Palabra: " + juego.getMascara());
     }
 }
-

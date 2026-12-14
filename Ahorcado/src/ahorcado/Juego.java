@@ -11,6 +11,8 @@ public class Juego {
     //Conjunto de palabras
     private static final String[] PALABRAS = {"PROGRAMA", "AHORCADO", "CALIDAD", "POTENCIOMETRO", "LACTATO", "GLUCOLISIS", "ORDENADOR"};
     private final Palabra palabra;
+    public static final int MAX_FALLOS=6;
+    private int fallos;
     //Crea una partida con una palabra elegida al azar
 
     public Juego() {
@@ -40,12 +42,18 @@ public class Juego {
             palabra.revelar(mayuscula);
             return true;
         }
+        fallos++;
         return false;
     }
     //Indica si se han acertado todas las letras de la palabra
     public boolean haGanado()
     {
         return palabra.estaCompleta();
+    }
+    //Devuelve el número de intentos fallidos
+    public int getFallos()
+    {
+        return fallos;
     }
 
 }
