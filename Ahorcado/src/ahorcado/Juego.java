@@ -31,5 +31,21 @@ public class Juego {
     public String getSecreta() {
         return palabra.getSecreta();
     }
+    //Comprueba una letra, si está en la palabra, revela todas sus posiciones
+    public boolean intentar(char letra)
+    {
+        char mayuscula=Character.toUpperCase(letra);
+        if(palabra.contiene(mayuscula))
+        {
+            palabra.revelar(mayuscula);
+            return true;
+        }
+        return false;
+    }
+    //Indica si se han acertado todas las letras de la palabra
+    public boolean haGanado()
+    {
+        return palabra.estaCompleta();
+    }
 
 }
