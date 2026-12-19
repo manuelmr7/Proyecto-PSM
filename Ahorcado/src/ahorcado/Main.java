@@ -21,11 +21,14 @@ public class Main {
             System.out.println(Dibujo.dibujar(juego.getFallos()));
             System.out.println("Fallos: " + juego.getFallos() + "/" + Juego.MAX_FALLOS);
             System.out.println("Palabra: " + juego.getMascara());
+            System.out.println("Letras usadas: " + juego.getUsadas());
             System.out.print("Introduce una letra: ");
             String entrada = teclado.nextLine().trim();
 
             if (entrada.length() != 1 || !Character.isLetter(entrada.charAt(0))) {
                 System.out.println("Debes introducir una sola letra.");
+            } else if (juego.yaIntentada(entrada.charAt(0))) {
+                System.out.println("Ya habias probado esa letra. No cuenta como fallo.");
             } else if (juego.intentar(entrada.charAt(0))) {
                 System.out.println("Bien, la letra esta en la palabra.");
             } else {

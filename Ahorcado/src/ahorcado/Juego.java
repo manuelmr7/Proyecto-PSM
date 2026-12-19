@@ -11,10 +11,12 @@ public class Juego {
     //Conjunto de palabras
     private static final String[] PALABRAS = {"PROGRAMA", "AHORCADO", "CALIDAD", "POTENCIOMETRO", "LACTATO", "GLUCOLISIS", "ORDENADOR"};
     private final Palabra palabra;
-    public static final int MAX_FALLOS=6;
+    public static final int MAX_FALLOS = 6;
     private int fallos;
-    //Crea una partida con una palabra elegida al azar
+    //Letras ya intentadas en esta partida
+    private final StringBuilder usadas = new StringBuilder();
 
+    //Crea una partida con una palabra elegida al azar
     public Juego() {
         this(PALABRAS[new Random().nextInt(PALABRAS.length)]);
     }
@@ -33,37 +35,50 @@ public class Juego {
     public String getSecreta() {
         return palabra.getSecreta();
     }
-    //Comprueba una letra, si está en la palabra, revela todas sus posiciones
-    public boolean intentar(char letra)
-    {
-        char mayuscula=Character.toUpperCase(letra);
-        if(palabra.contiene(mayuscula))
-        {
+
+    //Indica si la letra ya se había intentado antes
+    public boolean yaIntentada(char letra) {
+        char mayuscula = Character.toUpperCase(letra);
+        return usadas.indexOf(String.valueOf(mayuscula)) >= 0;
+    }
+
+    //Devuelve las letras intentadas hasta ahora
+    public String getUsadas() {
+        return usadas.toString();
+    }
+
+    //Comprueba una letra; si está, revela sus posiciones. Una letra repetida no suma fallo
+    public boolean intentar(char letra) {
+        char mayuscula = Character.toUpperCase(letra);
+        if (yaIntentada(mayuscula)) {
+            return palabra.contiene(mayuscula);
+        }
+        usadas.append(mayuscula);
+        if (palabra.contiene(mayuscula)) {
             palabra.revelar(mayuscula);
             return true;
         }
         fallos++;
         return false;
     }
+
     //Indica si se han acertado todas las letras de la palabra
-    public boolean haGanado()
-    {
+    public boolean haGanado() {
         return palabra.estaCompleta();
     }
+
     //Devuelve el número de intentos fallidos
-    public int getFallos()
-    {
+    public int getFallos() {
         return fallos;
     }
+
     //Indica si se han agotado los intentos
-    public boolean haPerdido()
-    {
-        return fallos>=MAX_FALLOS;
-    }
-    //Indica si la partida ha terminado, por victoria o por derrota
-    public boolean terminado()
-    {
-        return haGanado() || haPerdido();
+    public boolean haPerdido() {
+        return fallos >= MAX_FALLOS;
     }
 
+    //Indica si la partida ha terminado, por victoria o por derrota
+    public boolean terminado() {
+        return haGanado() || haPerdido();
+    }
 }
