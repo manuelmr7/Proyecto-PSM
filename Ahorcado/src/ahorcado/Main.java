@@ -13,9 +13,12 @@ public class Main {
      */
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        Juego juego = new Juego();
         System.out.println("==== AHORCADO ====");
+        jugarPartida(teclado, new Juego());
+    }
 
+    //Juega una partida completa por consola y devuelve true si se adivina la palabra
+    public static boolean jugarPartida(Scanner teclado, Juego juego) {
         while (!juego.terminado()) {
             System.out.println();
             System.out.println(Dibujo.dibujar(juego.getFallos()));
@@ -43,5 +46,6 @@ public class Main {
         } else {
             System.out.println("Has perdido. La palabra era: " + juego.getSecreta());
         }
+        return juego.haGanado();
     }
 }
